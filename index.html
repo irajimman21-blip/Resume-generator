@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft | Professional Resume Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#141d32;
+  --accent:#8c82ff;
+  --text:#f5f6ff;
+  --muted:#9da9c0;
+  --border:#29334c;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+}
+
+header {
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#0e1527;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:800;
+  color:white;
+}
+
+.logo span {color:var(--accent)}
+
+header small {color:var(--muted)}
+
+.hero {
+  text-align:center;
+  padding:55px 15px 35px;
+  background:radial-gradient(ellipse at top,#34316b55,transparent 70%);
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,46px);
+  margin-bottom:12px;
+}
+
+.hero h1 span {color:#a49aff}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.container {
+  width:min(1250px,94%);
+  margin:25px auto 65px;
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:16px;
+}
+
+.panel h2 {
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:23px;
+}
+
+.form-section {
+  border-bottom:1px solid var(--border);
+  padding-bottom:23px;
+  margin-bottom:22px;
+}
+
+.form-section h3 {
+  font-size:14px;
+  margin-bottom:16px;
+  color:#b7b0ff;
+}
+
+.field-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.field {
+  margin-bottom:13px;
+}
+
+.field.full {grid-column:1/-1}
+
+label {
+  display:block;
+  font-size:11px;
+  color:#c6cee0;
+  margin-bottom:7px;
+}
+
+input,textarea {
+  width:100%;
+  padding:12px;
+  background:#0c1426;
+  border:1px solid #35415c;
+  border-radius:8px;
+  color:white;
+  font-family:inherit;
+  font-size:12px;
+  outline:none;
+}
+
+input:focus,textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #8c82ff20;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+input::placeholder,textarea::placeholder {
+  color:#71809a;
+}
+
+.buttons {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+button {
+  border:0;
+  padding:12px 17px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.primary {
+  background:linear-gradient(100deg,#7775ff,#aa7cff);
+  color:white;
+}
+
+.secondary {
+  background:#26314b;
+  color:white;
+}
+
+button:hover {transform:translateY(-3px)}
+
+.preview-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.preview-heading span {
+  color:#a99fff;
+  font-size:11px;
+}
+
+.paper {
+  background:white;
+  color:#263044;
+  min-height:850px;
+  padding:36px;
+  border-radius:5px;
+  box-shadow:0 15px 45px #0005;
+  overflow-wrap:anywhere;
+}
+
+.cv-name {
+  font:700 29px "Playfair Display",serif;
+  color:#18243c;
+  margin-bottom:7px;
+}
+
+.cv-role {
+  color:#7468cb;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:13px;
+}
+
+.cv-contact {
+  font-size:10px;
+  color:#687184;
+  line-height:1.9;
+  border-bottom:2px solid #8c82ff;
+  padding-bottom:15px;
+}
+
+.cv-section {margin-top:23px}
+
+.cv-section h3 {
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  color:#5b53a4;
+  border-bottom:1px solid #e1e3eb;
+  padding-bottom:7px;
+  margin-bottom:10px;
+}
+
+.cv-section p {
+  font-size:10px;
+  line-height:1.8;
+  color:#566174;
+  white-space:pre-line;
+}
+
+.cv-section .item-title {
+  font-size:11px;
+  font-weight:700;
+  color:#24314a;
+  margin-bottom:4px;
+}
+
+.cv-skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.cv-skills span {
+  background:#eeecff;
+  color:#5146a0;
+  padding:6px 9px;
+  border-radius:4px;
+  font-size:9px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:850px) {
+  .workspace {grid-template-columns:1fr}
+  header small {display:none}
+}
+
+@media(max-width:500px) {
+  .field-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .panel {padding:17px}
+  .paper {padding:23px;min-height:700px}
+}
+
+@media print {
+  body {background:white!important}
+  header,.hero,.form-panel,.preview-heading,footer {
+    display:none!important;
+  }
+  .container {
+    width:100%;
+    margin:0;
+  }
+  .workspace {display:block}
+  .preview-panel {
+    padding:0;
+    border:0;
+    background:white;
+  }
+  .paper {
+    width:100%;
+    min-height:0;
+    box-shadow:none;
+    border-radius:0;
+    padding:30px;
+  }
+  @page {size:A4;margin:10mm}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Resume<span>Craft.</span></div>
+  <small>Build your future, one resume at a time.</small>
+</header>
+
+<div class="hero">
+  <h1>Create Your <span>Professional Resume</span></h1>
+  <p>Fill in your details, preview your resume and save it as a PDF.</p>
+</div>
+
+<main class="container">
+
+<div class="workspace">
+
+<!-- FORM -->
+<div class="panel form-panel">
+
+<h2>Resume Information</h2>
+<p class="subtitle">Enter your details below to create your resume.</p>
+
+<div class="form-section">
+<h3>01. Personal Information</h3>
+
+<div class="field-grid">
+
+<div class="field">
+<label>Full Name</label>
+<input id="name" placeholder="e.g. Iraj Imman">
+</div>
+
+<div class="field">
+<label>Professional Title</label>
+<input id="role" placeholder="e.g. Web Developer">
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="example@email.com">
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input id="phone" placeholder="+92 300 0000000">
+</div>
+
+<div class="field full">
+<label>Location</label>
+<input id="location" placeholder="City, Country">
+</div>
+
+<div class="field full">
+<label>Professional Summary</label>
+<textarea id="summary" placeholder="Write a short introduction about yourself..."></textarea>
+</div>
+
+</div>
+</div>
+
+<div class="form-section">
+<h3>02. Education</h3>
+
+<div class="field">
+<label>Degree / Qualification</label>
+<input id="degree" placeholder="e.g. BS Information Technology">
+</div>
+
+<div class="field">
+<label>Institute Name</label>
+<input id="institute" placeholder="University / College">
+</div>
+
+<div class="field">
+<label>Education Duration</label>
+<input id="duration" placeholder="e.g. 2024 - Present">
+</div>
+
+<div class="field">
+<label>Education Details</label>
+<textarea id="educationDetails" placeholder="Relevant courses, achievements, etc."></textarea>
+</div>
+</div>
+
+<div class="form-section">
+<h3>03. Work Experience</h3>
+
+<div class="field">
+<label>Job Title</label>
+<input id="job" placeholder="e.g. Web Development Intern">
+</div>
+
+<div class="field">
+<label>Company Name</label>
+<input id="company" placeholder="Company name">
+</div>
+
+<div class="field">
+<label>Work Duration</label>
+<input id="workDuration" placeholder="e.g. June 2026 - Present">
+</div>
+
+<div class="field">
+<label>Responsibilities</label>
+<textarea id="experience" placeholder="Describe your work and responsibilities..."></textarea>
+</div>
+</div>
+
+<div class="form-section">
+<h3>04. Skills</h3>
+<div class="field">
+<label>Your Skills (Separate with commas)</label>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript, Python, Java"></textarea>
+</div>
+</div>
+
+<div class="form-section">
+<h3>05. Projects</h3>
+
+<div class="field">
+<label>Project Name</label>
+<input id="project" placeholder="e.g. E-commerce Website">
+</div>
+
+<div class="field">
+<label>Project Description</label>
+<textarea id="projectDetails" placeholder="Describe your project..."></textarea>
+</div>
+</div>
+
+<div class="form-section">
+<h3>06. Additional Information</h3>
+
+<div class="field">
+<label>Certifications / Courses</label>
+<textarea id="certifications" placeholder="List your certifications or courses..."></textarea>
+</div>
+
+<div class="field">
+<label>LinkedIn / Portfolio / GitHub</label>
+<input id="links" placeholder="Your profile or website links">
+</div>
+</div>
+
+<div class="buttons">
+<button class="primary" onclick="updateResume()">Update Resume ↗</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+</div>
+
+</div>
+
+<!-- LIVE PREVIEW -->
+<div class="panel preview-panel">
+
+<div class="preview-heading">
+<h2>Resume Preview</h2>
+<span>LIVE PREVIEW</span>
+</div>
+
+<div class="paper" id="resume">
+
+<h1 class="cv-name" id="p-name">Your Name</h1>
+<div class="cv-role" id="p-role">Professional Title</div>
+
+<div class="cv-contact" id="p-contact">
+Email | Phone | Location
+</div>
+
+<div class="cv-section">
+<h3>Professional Summary</h3>
+<p id="p-summary">Your professional summary will appear here.</p>
+</div>
+
+<div class="cv-section">
+<h3>Education</h3>
+<div class="item-title" id="p-degree">Your Degree</div>
+<p id="p-education">Institute | Duration</p>
+</div>
+
+<div class="cv-section">
+<h3>Work Experience</h3>
+<div class="item-title" id="p-job">Job Title</div>
+<p id="p-work">Company | Duration</p>
+</div>
+
+<div class="cv-section">
+<h3>Skills</h3>
+<div class="cv-skills" id="p-skills">
+<span>Your skills</span>
+</div>
+</div>
+
+<div class="cv-section">
+<h3>Projects</h3>
+<div class="item-title" id="p-project">Project Name</div>
+<p id="p-projectDetails">Project description</p>
+</div>
+
+<div class="cv-section">
+<h3>Certifications</h3>
+<p id="p-certifications">Your certifications</p>
+</div>
+
+<div class="cv-section">
+<h3>Online Profiles</h3>
+<p id="p-links">Your portfolio and professional profiles</p>
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="primary" onclick="updateResume()">Update Preview</button>
+<button class="secondary" onclick="window.print()">Download / Save PDF ↓</button>
+</div>
+
+</div>
+</div>
+</main>
+
+<footer>
+© 2026 ResumeCraft. Create your professional future.
+</footer>
+
+<script>
+
+// Get input values
+function getValue(id) {
+  return document.getElementById(id).value.trim();
+}
+
+// Safely display user-entered text
+function setText(id, value, fallback) {
+  document.getElementById(id).textContent = value || fallback;
+}
+
+// Update resume preview
+function updateResume() {
+
+  setText("p-name",getValue("name"),"Your Name");
+  setText("p-role",getValue("role"),"Professional Title");
+
+  const contact = [
+    getValue("email"),
+    getValue("phone"),
+    getValue("location")
+  ].filter(Boolean).join(" | ");
+
+  setText("p-contact",contact,"Email | Phone | Location");
+
+  setText("p-summary",getValue("summary"),"Your professional summary will appear here.");
+
+  setText("p-degree",getValue("degree"),"Your Degree");
+
+  const education = [
+    getValue("institute"),
+    getValue("duration"),
+    getValue("educationDetails")
+  ].filter(Boolean).join(" | ");
+
+  setText("p-education",education,"Institute | Duration");
+
+  setText("p-job",getValue("job"),"Job Title");
+
+  const work = [
+    getValue("company"),
+    getValue("workDuration"),
+    getValue("experience")
+  ].filter(Boolean).join(" | ");
+
+  setText("p-work",work,"Company | Duration");
+
+  // Skills
+  const skillBox = document.getElementById("p-skills");
+  skillBox.replaceChildren();
+
+  const skills = getValue("skills")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  if(skills.length === 0) {
+    skills.push("Your skills");
+  }
+
+  skills.forEach(skill => {
+    const span = document.createElement("span");
+    span.textContent = skill;
+    skillBox.appendChild(span);
+  });
+
+  setText("p-project",getValue("project"),"Project Name");
+
+  setText("p-projectDetails",getValue("projectDetails"),"Project description");
+
+  setText("p-certifications",getValue("certifications"),"Your certifications");
+
+  setText("p-links",getValue("links"),"Your professional profiles");
+}
+
+// Automatically update preview when typing
+document.querySelectorAll("input, textarea").forEach(field => {
+  field.addEventListener("input", updateResume);
+});
+
+// Clear all form fields
+function clearForm() {
+  if(confirm("Are you sure you want to clear all information?")) {
+    document.querySelectorAll("input, textarea").forEach(field => {
+      field.value = "";
+    });
+    updateResume();
+  }
+}
+
+updateResume();
+
+</script>
+
+</body>
+</html>
